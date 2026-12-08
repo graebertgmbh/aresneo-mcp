@@ -1,0 +1,21 @@
+{
+  "name": "ares-neo",
+  "version": "0.1.0",
+  "description": "Ask Claude Code about your Revit models, drawings and reviews in ARES Neo: hosted MCP connection plus skills for models, review, drawing sets, processing config and model data.",
+  "author": {
+    "name": "Graebert GmbH",
+    "url": "https://www.graebert.com"
+  },
+  "homepage": "https://github.com/graebertgmbh/aresneo-mcp",
+  "repository": "https://github.com/graebertgmbh/aresneo-mcp",
+  "license": "MIT",
+  "keywords": ["ares-neo", "revit", "bim", "drawings", "sheets", "review", "annotation", "mcp"],
+  "userConfig": {
+    "neo_url": {
+      "type": "string",
+      "title": "ARES Neo address",
+      "description": "The address you open ARES Neo at, for example https://neo.example.com (without /mcp). Settings → Connected apps in ARES Neo shows it.",
+      "required": true
+    }
+  }
+}

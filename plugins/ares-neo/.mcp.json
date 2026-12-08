@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "ares-neo": {
+      "type": "http",
+      "url": "${user_config.neo_url}/mcp"
+    }
+  }
+}

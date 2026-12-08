@@ -1,0 +1,12 @@
+{
+  "name": "aresneo-mcp",
+  "private": true,
+  "description": "ARES Neo MCP: setup guide, agent skills and recipes",
+  "license": "MIT",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node scripts/validate.mjs",
+    "gen-tools": "node scripts/gen-tools.mjs"
+  }
+}

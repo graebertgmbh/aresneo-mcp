@@ -1,0 +1,20 @@
+{
+  "name": "graebert-neo",
+  "owner": {
+    "name": "Graebert GmbH",
+    "url": "https://www.graebert.com"
+  },
+  "metadata": {
+    "description": "Official Graebert plugin: ask AI assistants about your Revit models, drawings and reviews in ARES Neo."
+  },
+  "plugins": [
+    {
+      "name": "ares-neo",
+      "source": "./plugins/ares-neo",
+      "description": "Connects Claude Code to ARES Neo (hosted MCP) and adds skills for models, review, drawing sets, processing config and model data.",
+      "version": "0.1.0",
+      "category": "design",
+      "keywords": ["ares-neo", "revit", "bim", "drawings", "sheets", "review", "annotation", "mcp"]
+    }
+  ]
+}
