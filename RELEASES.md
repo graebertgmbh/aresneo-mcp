@@ -16,4 +16,4 @@ ARES Neo is a hosted service that is updated continuously, not in numbered relea
 ## When the repository is public
 
 - Merge the prepared pull request in `graebertgmbh/ares-mcp` that lists `ares-neo` in the `graebert` marketplace.
-- Then remove `.claude-plugin/marketplace.json` here, so that `graebert` is the only Graebert marketplace. Until then it lets you test the plugin with `/plugin marketplace add graebertgmbh/aresneo-mcp` and `/plugin install ares-neo@graebert-neo`.
+- Then remove `.claude-plugin/marketplace.json` here, so that `graebert` is the only Graebert marketplace. (Done: `ares-neo@graebert` is listed and this repository has no marketplace of its own.)

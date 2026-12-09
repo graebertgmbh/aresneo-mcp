@@ -6,14 +6,14 @@ const errors = [];
 const read = (p) => readFileSync(p, "utf8").replaceAll("\r", "");
 const json = (p) => { try { return JSON.parse(read(p)); } catch (e) { errors.push(`${p}: ${e.message}`); return {}; } };
 
-// Manifests
-const market = json(".claude-plugin/marketplace.json");
-for (const p of market.plugins ?? []) {
-  const dir = p.source.replace(/^\.\//, "");
+// Manifests (the Graebert marketplace in graebertgmbh/ares-mcp lists plugins/<name>)
+const plugins = readdirSync("plugins").filter((p) => statSync(join("plugins", p)).isDirectory());
+for (const name of plugins) {
+  const dir = `plugins/${name}`;
   const manifest = json(join(dir, ".claude-plugin/plugin.json"));
   json(join(dir, ".mcp.json"));
-  if (manifest.name !== p.name) errors.push(`${dir}: plugin.json name "${manifest.name}" != marketplace "${p.name}"`);
-  if (manifest.version !== p.version) errors.push(`${dir}: plugin.json version ${manifest.version} != marketplace ${p.version}`);
+  if (manifest.name !== name) errors.push(`${dir}: plugin.json name "${manifest.name}" must equal the folder name`);
+  if (!/^d+.d+.d+$/.test(manifest.version ?? "")) errors.push(`${dir}: plugin.json needs a semver version`);
 }
 
 // Skills
@@ -47,4 +47,4 @@ for (const file of walk(".")) {
 }
 
 if (errors.length) { console.error(errors.map((e) => `✗ ${e}`).join("\n")); process.exit(1); }
-console.log(`✓ ${skillNames.length} skills, ${(market.plugins ?? []).length} plugin(s), links OK`);
+console.log(`✓ ${skillNames.length} skills, ${plugins.length} plugin(s), links OK`);
