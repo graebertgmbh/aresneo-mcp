@@ -13,7 +13,7 @@ for (const name of plugins) {
   const manifest = json(join(dir, ".claude-plugin/plugin.json"));
   json(join(dir, ".mcp.json"));
   if (manifest.name !== name) errors.push(`${dir}: plugin.json name "${manifest.name}" must equal the folder name`);
-  if (!/^d+.d+.d+$/.test(manifest.version ?? "")) errors.push(`${dir}: plugin.json needs a semver version`);
+  if (!/^\d+\.\d+\.\d+$/.test(manifest.version ?? "")) errors.push(`${dir}: plugin.json needs a semver version`);
 }
 
 // Skills
